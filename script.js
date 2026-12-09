@@ -638,6 +638,7 @@ navLinks.forEach((link) => {
 function getVisibleStudyRecords() {
     return studyRecords.filter((record) => {
         if (currentFilter === "all") return true;
+        if (currentFilter === "cancelled") return record.cancelled;
         if (record.cancelled) return false;
         if (currentFilter === "completed") return record.completed;
         return !record.completed;
@@ -864,6 +865,8 @@ form.addEventListener("submit", async (event) => {
         });
 
         setSubmitState(false, "학습 설정을 저장했습니다.");
+
+        showStudyRecords();
 
         showStep(3);
     } catch {
