@@ -321,6 +321,7 @@ draftDiscard.addEventListener("click", () => {
 
     showStep(0);
     draftStatus.textContent = "처음부터 입력할 수 있어요.";
+    titleInput.focus();
 });
 
 function readStudyRecords() {
@@ -854,7 +855,13 @@ form.addEventListener("submit", async (event) => {
 
         clearDraft();
 
-        showStudyRecords();
+        currentFilter = "active";
+
+        filterButtons.forEach((button) => {
+            const selected = button.dataset.filter === "active";
+            button.classList.toggle("is-active", selected);
+            button.setAttribute("aria-pressed", String(selected));
+        });
 
         setSubmitState(false, "학습 설정을 저장했습니다.");
 
